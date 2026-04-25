@@ -1,444 +1,928 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lancer sa Startup — Guide Complet pour Entrepreneurs</title>
-    <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lancer sa Startup — Guide Complet Entrepreneur 2026</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--primary:#e11d48;--primary-light:#fb7185;--accent:#8b5cf6;--accent-light:#a78bfa;
+--success:#10b981;--warning:#f59e0b;--info:#3b82f6;
+--bg:#09090b;--bg2:#0f0f13;--bg-card:rgba(24,24,30,.65);--bg-card-hover:rgba(31,31,40,.8);
+--text:#fafafa;--text-muted:#a1a1aa;--text-dim:#71717a;--border:rgba(225,29,72,.1);
+--border-bright:rgba(225,29,72,.3);--glow:rgba(225,29,72,.15);--radius:16px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden}
 
-        :root {
-            --primary: #e11d48;
-            --primary-light: #fb7185;
-            --accent: #8b5cf6;
-            --accent-light: #a78bfa;
-            --success: #10b981;
-            --bg: #09090b;
-            --bg-card: #18181b;
-            --bg-card-hover: #1f1f23;
-            --text: #fafafa;
-            --text-muted: #a1a1aa;
-            --border: #27272a;
-            --radius: 16px;
-        }
+/* ========== ANIMATED BACKGROUND ========== */
+.bg-effects{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
 
-        html { scroll-behavior: smooth; }
+/* Pulsing gradient rings — unique to startup-landing */
+.ring{position:absolute;border-radius:50%;border:1px solid;animation:pulseRing ease-in-out infinite}
+.ring-1{width:600px;height:600px;border-color:rgba(225,29,72,.08);top:-15%;left:-10%;animation-duration:6s}
+.ring-2{width:450px;height:450px;border-color:rgba(139,92,246,.06);top:25%;right:-8%;animation-duration:8s;animation-delay:-2s}
+.ring-3{width:350px;height:350px;border-color:rgba(225,29,72,.07);bottom:5%;left:15%;animation-duration:7s;animation-delay:-4s}
+.ring-4{width:500px;height:500px;border-color:rgba(139,92,246,.05);top:50%;left:55%;animation-duration:9s;animation-delay:-1s}
+.ring-5{width:280px;height:280px;border-color:rgba(251,113,133,.08);top:5%;left:45%;animation-duration:5s;animation-delay:-3s}
 
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-        }
+@keyframes pulseRing{
+0%,100%{transform:scale(1);opacity:.5}
+50%{transform:scale(1.15);opacity:1}
+}
 
-        /* NAV */
-        nav {
-            position: fixed; top: 0; width: 100%; z-index: 100;
-            backdrop-filter: blur(20px);
-            background: rgba(9, 9, 11, .85);
-            border-bottom: 1px solid var(--border);
-        }
-        .nav-inner {
-            max-width: 1200px; margin: auto;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 1rem 2rem;
-        }
-        .logo { font-weight: 900; font-size: 1.3rem; text-decoration: none; }
-        .logo .red { color: var(--primary); }
-        .logo .purple { color: var(--accent); }
-        nav ul { list-style: none; display: flex; gap: 2rem; }
-        nav a { color: var(--text-muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
-        nav a:hover { color: #fff; }
+/* Radial glow spots */
+.glow-spot{position:absolute;border-radius:50%;filter:blur(100px);opacity:.2}
+.glow-spot-1{width:400px;height:400px;background:var(--primary);top:-5%;left:-5%}
+.glow-spot-2{width:300px;height:300px;background:var(--accent);bottom:10%;right:-5%}
 
-        /* HERO */
-        .hero {
-            min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            text-align: center; padding: 6rem 2rem 4rem;
-            background:
-                radial-gradient(ellipse at 25% 50%, rgba(225,29,72,.1) 0%, transparent 55%),
-                radial-gradient(ellipse at 75% 30%, rgba(139,92,246,.08) 0%, transparent 50%);
-            position: relative; overflow: hidden;
-        }
-        .hero::before {
-            content: ''; position: absolute; inset: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-        .hero-content { position: relative; z-index: 1; }
-        .hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 1.05; margin-bottom: 1.5rem; }
-        .hero h1 .gradient {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2.5rem; }
+/* Diagonal line pattern — unique to startup-landing */
+.dot-grid{position:absolute;top:0;left:0;width:100%;height:100%;
+background-image:repeating-linear-gradient(
+-45deg,transparent,transparent 40px,rgba(225,29,72,.03) 40px,rgba(225,29,72,.03) 41px);
+opacity:.7}
 
-        .btn {
-            display: inline-block; padding: .9rem 2.4rem; border-radius: 99px;
-            font-weight: 700; text-decoration: none; font-size: 1rem; transition: transform .2s, box-shadow .2s;
-        }
-        .btn:hover { transform: translateY(-2px); }
-        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; box-shadow: 0 4px 30px rgba(225,29,72,.3); }
-        .btn-outline { border: 2px solid var(--border); color: var(--text); margin-left: 1rem; }
-        .btn-outline:hover { border-color: var(--accent-light); }
+/* Ambient glow — unique to startup-landing */
+.gradient-mesh{position:absolute;top:0;left:0;width:100%;height:100%;
+background:
+radial-gradient(ellipse at 20% 10%,rgba(225,29,72,.06),transparent 50%),
+radial-gradient(ellipse at 80% 80%,rgba(139,92,246,.05),transparent 50%)}
 
-        .badge {
-            display: inline-block; padding: .4rem 1rem; border-radius: 99px; font-size: .8rem;
-            background: rgba(225,29,72,.1); color: var(--primary-light); border: 1px solid rgba(225,29,72,.25);
-            margin-bottom: 1.5rem; font-weight: 600;
-        }
+/* Diagonal drift sparks — unique to startup-landing */
+.particle{position:absolute;width:2px;height:2px;background:var(--primary-light);border-radius:50%;opacity:0;animation:drift 10s linear infinite}
+.particle:nth-child(7){left:5%;bottom:0;animation-delay:0s;animation-duration:8s}
+.particle:nth-child(8){left:15%;bottom:0;animation-delay:1s;animation-duration:11s}
+.particle:nth-child(9){left:25%;bottom:0;animation-delay:2.5s;animation-duration:7s}
+.particle:nth-child(10){left:38%;bottom:0;animation-delay:.5s;animation-duration:9s}
+.particle:nth-child(11){left:52%;bottom:0;animation-delay:3s;animation-duration:10s}
+.particle:nth-child(12){left:65%;bottom:0;animation-delay:1.5s;animation-duration:8s}
+.particle:nth-child(13){left:75%;bottom:0;animation-delay:4s;animation-duration:12s}
+.particle:nth-child(14){left:85%;bottom:0;animation-delay:2s;animation-duration:9s}
+.particle:nth-child(15){left:45%;bottom:0;animation-delay:3.5s;animation-duration:7s}
+.particle:nth-child(16){left:92%;bottom:0;animation-delay:5s;animation-duration:11s}
+@keyframes drift{
+0%{transform:translate(0,0);opacity:0}
+10%{opacity:.4}
+90%{opacity:.15}
+100%{transform:translate(80px,-100vh);opacity:0}
+}
 
-        /* SECTIONS */
-        section { padding: 6rem 2rem; }
-        .container { max-width: 1200px; margin: auto; }
-        .section-title { text-align: center; margin-bottom: 4rem; }
-        .section-title h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: .75rem; }
-        .section-title p { color: var(--text-muted); font-size: 1.1rem; }
+/* ========== NAV ========== */
+nav{position:fixed;top:0;width:100%;z-index:1000;backdrop-filter:blur(24px) saturate(1.4);
+background:rgba(9,9,11,.8);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1300px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem}
+.logo{font-weight:900;font-size:1.3rem;text-decoration:none;letter-spacing:-.02em}
+.logo .r{color:var(--primary)}
+.logo .v{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:1.8rem;flex-wrap:wrap}
+nav a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;position:relative}
+nav a:hover{color:#fff}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .3s}
+nav a:hover::after{width:100%}
 
-        /* GRID */
-        .grid { display: grid; gap: 1.5rem; }
-        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+/* ========== GENERAL ========== */
+.page-content{position:relative;z-index:1}
+section{padding:5rem 2rem}
+.container{max-width:1200px;margin:auto}
+.section-label{display:inline-block;padding:.4rem 1.2rem;border-radius:99px;font-size:.75rem;font-weight:700;
+text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;
+background:linear-gradient(135deg,rgba(225,29,72,.12),rgba(139,92,246,.12));color:var(--primary-light);
+border:1px solid rgba(225,29,72,.15)}
+.section-header{margin-bottom:3rem}
+.section-header h2{font-size:2.2rem;font-weight:800;margin-bottom:.6rem;letter-spacing:-.02em}
+.section-header h2 .gr{background:linear-gradient(135deg,var(--primary-light),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-header>p{color:var(--text-muted);font-size:1.05rem;max-width:700px}
+.alt-bg{background:rgba(15,15,19,.7)}
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 2rem;
-            transition: transform .25s, border-color .25s, background .25s;
-        }
-        .card:hover { transform: translateY(-4px); border-color: var(--primary); background: var(--bg-card-hover); }
-        .card-icon {
-            width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem; margin-bottom: 1.25rem;
-        }
-        .card-icon.red { background: rgba(225,29,72,.1); }
-        .card-icon.purple { background: rgba(139,92,246,.1); }
-        .card-icon.green { background: rgba(16,185,129,.1); }
-        .card h3 { font-size: 1.15rem; margin-bottom: .5rem; }
-        .card p { color: var(--text-muted); font-size: .93rem; }
+/* ========== GRADIENT-TOP CARD — unique to startup-landing ========== */
+.card{background:var(--bg-card);
+border:1px solid var(--border);border-radius:20px;padding:2rem;
+transition:all .35s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.card:hover{transform:scale(1.02);border-color:var(--border-bright);
+box-shadow:0 12px 40px rgba(225,29,72,.1)}
+.card:hover::before{transform:scaleX(1)}
+.card h3{font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+.card p,.card li{color:var(--text-muted);font-size:.92rem}
 
-        /* STEPS */
-        .steps { counter-reset: step; }
-        .step-item {
-            display: grid; grid-template-columns: 80px 1fr; gap: 2rem;
-            margin-bottom: 3rem; align-items: start;
-        }
-        .step-num {
-            counter-increment: step;
-            width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center;
-            font-size: 1.8rem; font-weight: 900;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #fff; box-shadow: 0 8px 30px rgba(225,29,72,.25);
-        }
-        .step-content h3 { font-size: 1.3rem; margin-bottom: .5rem; }
-        .step-content p { color: var(--text-muted); font-size: .95rem; margin-bottom: .75rem; }
-        .step-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
-        .step-tag {
-            padding: .2rem .7rem; border-radius: 6px; font-size: .75rem; font-weight: 600;
-            background: rgba(139,92,246,.1); color: var(--accent-light); border: 1px solid rgba(139,92,246,.2);
-        }
+/* Circular icon with gradient ring — unique to startup-landing */
+.card-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-size:1.4rem;margin-bottom:1rem;position:relative}
+.card-icon.r{background:rgba(225,29,72,.08);box-shadow:0 0 0 2px rgba(225,29,72,.2)}
+.card-icon.v{background:rgba(139,92,246,.08);box-shadow:0 0 0 2px rgba(139,92,246,.2)}
+.card-icon.g{background:rgba(16,185,129,.08);box-shadow:0 0 0 2px rgba(16,185,129,.2)}
+.card-icon.w{background:rgba(245,158,11,.08);box-shadow:0 0 0 2px rgba(245,158,11,.2)}
+.card-icon.b{background:rgba(59,130,246,.08);box-shadow:0 0 0 2px rgba(59,130,246,.2)}
+.card-icon svg{width:24px;height:24px}
+.card-icon.r svg{color:var(--primary-light)}
+.card-icon.v svg{color:var(--accent-light)}
+.card-icon.g svg{color:var(--success)}
+.card-icon.w svg{color:var(--warning)}
+.card-icon.b svg{color:var(--info)}
 
-        /* STAT BLOCKS */
-        .stats-row {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;
-            margin-top: 3rem;
-        }
-        .stat-block {
-            text-align: center; padding: 2.5rem 1.5rem;
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-            position: relative; overflow: hidden;
-        }
-        .stat-block::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-        }
-        .stat-val {
-            font-size: 3rem; font-weight: 900;
-            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .stat-label { color: var(--text-muted); font-size: .9rem; margin-top: .5rem; }
 
-        /* FUNDING */
-        .funding-stages {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;
-        }
-        .funding-card {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-            padding: 2rem; position: relative; overflow: hidden;
-            transition: transform .25s, border-color .25s;
-        }
-        .funding-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-        .funding-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-        }
-        .funding-card:nth-child(1)::before { background: var(--primary); }
-        .funding-card:nth-child(2)::before { background: var(--accent); }
-        .funding-card:nth-child(3)::before { background: var(--success); }
-        .funding-card:nth-child(4)::before { background: #f59e0b; }
-        .funding-amount { font-size: 1.5rem; font-weight: 800; color: var(--accent-light); margin-bottom: .25rem; }
-        .funding-card h3 { font-size: 1.1rem; margin-bottom: .5rem; }
-        .funding-card p { color: var(--text-muted); font-size: .88rem; }
+.grid{display:grid;gap:1.5rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 
-        /* QUOTES */
-        .quote-card {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-            padding: 2rem; position: relative;
-        }
-        .quote-card::before {
-            content: '"'; position: absolute; top: .5rem; left: 1.5rem;
-            font-size: 4rem; color: var(--primary); opacity: .3; font-family: Georgia, serif; line-height: 1;
-        }
-        .quote-text { font-style: italic; color: var(--text); padding-left: 1rem; margin-bottom: 1rem; }
-        .quote-author { color: var(--text-muted); font-size: .85rem; padding-left: 1rem; }
+/* ========== HERO ========== */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.08;margin-bottom:1.5rem;letter-spacing:-.03em}
+.hero h1 .gr{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.15rem;color:var(--text-muted);max-width:660px;margin:0 auto 2.5rem;line-height:1.8}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:3.5rem;flex-wrap:wrap}
+.hero-stat-val{font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--primary-light),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat-label{font-size:.82rem;color:var(--text-dim);margin-top:.2rem}
+.badge{display:inline-block;padding:.4rem 1.2rem;border-radius:99px;font-size:.82rem;font-weight:600;
+background:rgba(225,29,72,.1);color:var(--primary-light);border:1px solid rgba(225,29,72,.2);margin-bottom:1.5rem}
+.btn{display:inline-block;padding:.85rem 2.2rem;border-radius:99px;font-weight:700;text-decoration:none;font-size:.95rem;transition:all .3s}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;
+box-shadow:0 4px 24px rgba(225,29,72,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(225,29,72,.45)}
+.btn-outline{border:2px solid var(--border-bright);color:var(--text);margin-left:1rem}
+.btn-outline:hover{border-color:var(--primary-light);background:rgba(225,29,72,.06)}
 
-        /* CTA */
-        .cta {
-            text-align: center; padding: 5rem 2rem;
-            background: linear-gradient(135deg, rgba(225,29,72,.08), rgba(139,92,246,.06));
-            border-radius: var(--radius); margin: 2rem auto; max-width: 1200px;
-        }
-        .cta h2 { font-size: 2rem; margin-bottom: 1rem; }
-        .cta p { color: var(--text-muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+/* ========== TOC ========== */
+.toc{padding:3rem 2rem 5rem}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.toc-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;border-radius:12px;
+text-decoration:none;color:var(--text);background:var(--bg-card);border:1px solid var(--border);
+transition:all .25s;font-size:.9rem;font-weight:500}
+.toc-item:hover{border-color:var(--border-bright);background:var(--bg-card-hover);transform:scale(1.02)}
+.toc-num{font-weight:800;font-size:.78rem;color:var(--primary-light);background:rgba(225,29,72,.1);
+padding:.3rem .65rem;border-radius:8px;min-width:32px;text-align:center}
 
-        footer {
-            text-align: center; padding: 3rem 2rem;
-            border-top: 1px solid var(--border); color: var(--text-muted); font-size: .85rem;
-        }
+/* ========== TABLES ========== */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:1.5rem 0}
+.tbl th{background:rgba(225,29,72,.06);padding:.9rem 1.2rem;text-align:left;font-size:.8rem;
+text-transform:uppercase;letter-spacing:.06em;color:var(--primary-light);border-bottom:1px solid var(--border);font-weight:700}
+.tbl td{padding:.85rem 1.2rem;border-bottom:1px solid rgba(225,29,72,.06);font-size:.9rem;color:var(--text-muted)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(225,29,72,.03)}
 
-        @media (max-width: 768px) {
-            nav ul { display: none; }
-            .grid-2, .grid-3 { grid-template-columns: 1fr; }
-            .btn-outline { margin-left: 0; margin-top: .75rem; display: block; }
-            .step-item { grid-template-columns: 1fr; }
-            .step-num { width: 56px; height: 56px; font-size: 1.3rem; border-radius: 14px; }
-        }
-    </style>
+/* ========== STEPS ========== */
+.steps{position:relative;padding-left:3rem}
+.steps::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:2px;
+background:linear-gradient(to bottom,var(--primary),var(--accent),var(--success))}
+.step-item{position:relative;margin-bottom:2rem}
+.step-dot{position:absolute;left:-3rem;top:.3rem;width:30px;height:30px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff;z-index:2}
+.step-dot.d-r{background:var(--primary);box-shadow:0 0 16px rgba(225,29,72,.4)}
+.step-dot.d-v{background:var(--accent);box-shadow:0 0 16px rgba(139,92,246,.4)}
+.step-dot.d-g{background:var(--success);box-shadow:0 0 16px rgba(16,185,129,.4)}
+.step-dot.d-w{background:var(--warning);box-shadow:0 0 16px rgba(245,158,11,.4)}
+.step-content{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:border-color .3s}
+.step-content:hover{border-color:var(--border-bright)}
+.step-content h4{font-size:1rem;margin-bottom:.3rem}
+.step-content p{color:var(--text-muted);font-size:.88rem}
+
+/* ========== METRICS ========== */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;margin:2rem 0}
+.metric{text-align:center;padding:1.8rem 1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)}
+.metric-val{font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--primary-light),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.metric-label{color:var(--text-dim);font-size:.82rem;margin-top:.3rem}
+
+/* ========== CONTENT ========== */
+.content-block{margin-bottom:2.5rem}
+.content-block h3{font-size:1.35rem;font-weight:700;margin-bottom:1rem;color:#fff}
+.content-block h4{font-size:1.1rem;font-weight:700;margin:1.5rem 0 .7rem;color:var(--primary-light)}
+.content-block p{color:var(--text-muted);font-size:.93rem;margin-bottom:1rem;line-height:1.85}
+.content-block ul,.content-block ol{color:var(--text-muted);font-size:.93rem;padding-left:1.5rem;margin-bottom:1rem}
+.content-block li{margin-bottom:.4rem}
+.content-block strong{color:var(--text)}
+.highlight-box{background:rgba(225,29,72,.05);border:1px solid rgba(225,29,72,.15);border-left:3px solid var(--primary);
+border-radius:0 12px 12px 0;padding:1.2rem 1.5rem;margin:1.5rem 0}
+.highlight-box p{margin:0;font-size:.9rem}
+
+/* Funding cards */
+.funding-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+padding:2rem;position:relative;overflow:hidden;transition:all .3s}
+.funding-card:hover{transform:translateY(-4px);border-color:var(--border-bright)}
+.funding-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.funding-card:nth-child(1)::before{background:var(--primary)}
+.funding-card:nth-child(2)::before{background:var(--accent)}
+.funding-card:nth-child(3)::before{background:var(--success)}
+.funding-card:nth-child(4)::before{background:var(--warning)}
+.funding-card:nth-child(5)::before{background:var(--info)}
+.funding-amount{font-size:1.4rem;font-weight:800;color:var(--accent-light);margin-bottom:.25rem}
+
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);color:var(--text-dim);font-size:.82rem}
+
+@media(max-width:900px){
+nav ul{display:none}
+.g2,.g3,.g4{grid-template-columns:1fr}
+.toc-grid{grid-template-columns:1fr 1fr}
+.hero-stats{gap:1.5rem}
+section{padding:3.5rem 1.2rem}
+}
+@media(max-width:500px){
+.toc-grid{grid-template-columns:1fr}
+.btn-outline{margin-left:0;margin-top:.75rem;display:block;text-align:center}
+.hero h1{font-size:2rem}
+}
+</style>
 </head>
 <body>
 
+<!-- ANIMATED BACKGROUND -->
+<div class="bg-effects">
+<div class="gradient-mesh"></div>
+<div class="dot-grid"></div>
+<div class="ring ring-1"></div>
+<div class="ring ring-2"></div>
+<div class="ring ring-3"></div>
+<div class="ring ring-4"></div>
+<div class="ring ring-5"></div>
+<div class="glow-spot glow-spot-1"></div>
+<div class="glow-spot glow-spot-2"></div>
+<div class="particle"></div><div class="particle"></div><div class="particle"></div>
+<div class="particle"></div><div class="particle"></div><div class="particle"></div>
+<div class="particle"></div><div class="particle"></div><div class="particle"></div>
+<div class="particle"></div><div class="particle"></div><div class="particle"></div>
+<div class="particle"></div><div class="particle"></div><div class="particle"></div>
+<div class="particle"></div>
+</div>
+
 <nav>
-    <div class="nav-inner">
-        <a href="#" class="logo"><span class="red">Start</span><span class="purple">Up</span></a>
-        <ul>
-            <li><a href="#etapes">Étapes</a></li>
-            <li><a href="#piliers">Piliers</a></li>
-            <li><a href="#financement">Financement</a></li>
-            <li><a href="#inspiration">Inspiration</a></li>
-        </ul>
-    </div>
+<div class="nav-inner">
+<a href="#" class="logo"><span class="r">Start</span><span class="v">Up</span>.guide</a>
+<ul>
+<li><a href="#esprit">Esprit</a></li>
+<li><a href="#idee">Idee</a></li>
+<li><a href="#business">Business Model</a></li>
+<li><a href="#mvp">MVP</a></li>
+<li><a href="#pmf">PMF</a></li>
+<li><a href="#juridique">Juridique</a></li>
+<li><a href="#financement">Financement</a></li>
+<li><a href="#equipe">Equipe</a></li>
+<li><a href="#growth">Growth</a></li>
+<li><a href="#kpi">KPI</a></li>
+<li><a href="#levee">Levee</a></li>
+<li><a href="#scale">Scale</a></li>
+</ul>
+</div>
 </nav>
 
+<div class="page-content">
+
+<!-- HERO -->
 <section class="hero">
-    <div class="hero-content">
-        <div class="badge">🚀 Guide Entrepreneur — 2026</div>
-        <h1>Lancez Votre<br><span class="gradient">Startup</span></h1>
-        <p>De l'idée au produit, du premier utilisateur à la levée de fonds. Un guide complet pour les entrepreneurs francophones qui veulent changer le monde.</p>
-        <a href="#etapes" class="btn btn-primary">Commencer l'Aventure</a>
-        <a href="#financement" class="btn btn-outline">Financement</a>
-    </div>
+<div>
+<div class="badge">Guide Entrepreneur — Edition 2026</div>
+<h1>Lancez Votre<br><span class="gr">Startup</span><br>avec Succes</h1>
+<p>De l'idee au scale-up : un guide complet et actionnable pour les entrepreneurs francophones. Business model, financement, growth, equipe — tout y est.</p>
+<a href="#toc" class="btn btn-primary">Explorer le Guide</a>
+<a href="#financement" class="btn btn-outline">Financement</a>
+<div class="hero-stats">
+<div><div class="hero-stat-val">12</div><div class="hero-stat-label">Chapitres complets</div></div>
+<div><div class="hero-stat-val">90%</div><div class="hero-stat-label">des startups echouent</div></div>
+<div><div class="hero-stat-val">3 ans</div><div class="hero-stat-label">pour la rentabilite</div></div>
+<div><div class="hero-stat-val">100%</div><div class="hero-stat-label">Actionnable</div></div>
+</div>
+</div>
 </section>
 
-<section id="etapes">
-    <div class="container">
-        <div class="section-title">
-            <h2>Les Étapes Clés</h2>
-            <p>Le parcours de l'idée au scale-up, étape par étape.</p>
-        </div>
-        <div class="steps">
-            <div class="step-item">
-                <div class="step-num">1</div>
-                <div class="step-content">
-                    <h3>Trouver l'Idée & Valider le Problème</h3>
-                    <p>Identifiez un vrai problème rencontré par de vraies personnes. Menez des entretiens utilisateurs, analysez le marché et validez que la douleur est suffisamment forte pour justifier une solution.</p>
-                    <div class="step-tags">
-                        <span class="step-tag">Interviews</span>
-                        <span class="step-tag">Étude de marché</span>
-                        <span class="step-tag">Problem-Solution Fit</span>
-                    </div>
-                </div>
-            </div>
-            <div class="step-item">
-                <div class="step-num">2</div>
-                <div class="step-content">
-                    <h3>Construire le MVP</h3>
-                    <p>Développez la version la plus simple de votre produit qui permet de tester votre hypothèse principale. Pas de fonctionnalités superflues — uniquement le coeur de la proposition de valeur.</p>
-                    <div class="step-tags">
-                        <span class="step-tag">No-code / Low-code</span>
-                        <span class="step-tag">Landing page</span>
-                        <span class="step-tag">Prototype</span>
-                    </div>
-                </div>
-            </div>
-            <div class="step-item">
-                <div class="step-num">3</div>
-                <div class="step-content">
-                    <h3>Trouver le Product-Market Fit</h3>
-                    <p>Itérez sur votre produit jusqu'à ce que les utilisateurs ne puissent plus s'en passer. Mesurez la rétention, le NPS et le taux de recommandation organique.</p>
-                    <div class="step-tags">
-                        <span class="step-tag">Métriques</span>
-                        <span class="step-tag">Feedback loops</span>
-                        <span class="step-tag">Pivot ou persévérer</span>
-                    </div>
-                </div>
-            </div>
-            <div class="step-item">
-                <div class="step-num">4</div>
-                <div class="step-content">
-                    <h3>Structurer & Lever des Fonds</h3>
-                    <p>Choisissez le bon statut juridique (SAS, SASU, etc.), constituez votre équipe fondatrice et préparez votre pitch deck pour convaincre les investisseurs.</p>
-                    <div class="step-tags">
-                        <span class="step-tag">Pitch Deck</span>
-                        <span class="step-tag">Business Plan</span>
-                        <span class="step-tag">Statuts juridiques</span>
-                    </div>
-                </div>
-            </div>
-            <div class="step-item">
-                <div class="step-num">5</div>
-                <div class="step-content">
-                    <h3>Scaler & Croître</h3>
-                    <p>Automatisez vos processus, recrutez les bons talents, développez vos canaux d'acquisition et préparez les prochaines étapes de financement.</p>
-                    <div class="step-tags">
-                        <span class="step-tag">Growth Hacking</span>
-                        <span class="step-tag">Recrutement</span>
-                        <span class="step-tag">Internationalisation</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<!-- TABLE OF CONTENTS -->
+<section id="toc" class="toc">
+<div class="container">
+<div class="section-header" style="text-align:center;margin-bottom:2.5rem">
+<span class="section-label">Sommaire</span>
+<h2>Table des <span class="gr">Matieres</span></h2>
+</div>
+<div class="toc-grid">
+<a href="#esprit" class="toc-item"><span class="toc-num">01</span>L'Esprit Entrepreneurial</a>
+<a href="#idee" class="toc-item"><span class="toc-num">02</span>Trouver et Valider son Idee</a>
+<a href="#business" class="toc-item"><span class="toc-num">03</span>Le Business Model</a>
+<a href="#mvp" class="toc-item"><span class="toc-num">04</span>Construire son MVP</a>
+<a href="#pmf" class="toc-item"><span class="toc-num">05</span>Product-Market Fit</a>
+<a href="#juridique" class="toc-item"><span class="toc-num">06</span>Aspects Juridiques</a>
+<a href="#financement" class="toc-item"><span class="toc-num">07</span>Financement</a>
+<a href="#equipe" class="toc-item"><span class="toc-num">08</span>Constituer son Equipe</a>
+<a href="#growth" class="toc-item"><span class="toc-num">09</span>Growth et Acquisition</a>
+<a href="#kpi" class="toc-item"><span class="toc-num">10</span>Metriques et KPI</a>
+<a href="#levee" class="toc-item"><span class="toc-num">11</span>Levee de Fonds en Detail</a>
+<a href="#scale" class="toc-item"><span class="toc-num">12</span>Scaler sa Startup</a>
+</div>
+</div>
 </section>
 
-<section id="piliers" style="background: rgba(24,24,27,.6);">
-    <div class="container">
-        <div class="section-title">
-            <h2>Les Piliers d'une Startup</h2>
-            <p>Les domaines essentiels à maîtriser pour réussir.</p>
-        </div>
-        <div class="grid grid-3">
-            <div class="card">
-                <div class="card-icon red">💡</div>
-                <h3>Vision & Stratégie</h3>
-                <p>Définissez une vision claire qui inspire votre équipe et vos investisseurs. Articulez votre mission et vos objectifs à long terme.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon purple">🛠️</div>
-                <h3>Produit & Technologie</h3>
-                <p>Construisez un produit que les gens adorent. Choisissez le bon stack technique et itérez rapidement grâce aux retours utilisateurs.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon green">📈</div>
-                <h3>Croissance & Marketing</h3>
-                <p>Acquisition, activation, rétention, recommandation, revenus — maîtrisez le framework AARRR pour une croissance durable.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon red">👥</div>
-                <h3>Équipe & Culture</h3>
-                <p>Recrutez des talents complémentaires, cultivez une culture d'innovation et créez un environnement où chacun donne le meilleur.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon purple">💰</div>
-                <h3>Finance & Juridique</h3>
-                <p>Gérez votre trésorerie, comprenez vos métriques financières (MRR, CAC, LTV) et structurez vos accords juridiques.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon green">🤝</div>
-                <h3>Réseau & Écosystème</h3>
-                <p>Intégrez un incubateur, participez aux événements, trouvez des mentors. L'écosystème startup français est riche et accessible.</p>
-            </div>
-        </div>
-        <div class="stats-row">
-            <div class="stat-block">
-                <div class="stat-val">90%</div>
-                <div class="stat-label">des startups échouent</div>
-            </div>
-            <div class="stat-block">
-                <div class="stat-val">3 ans</div>
-                <div class="stat-label">pour atteindre la rentabilité</div>
-            </div>
-            <div class="stat-block">
-                <div class="stat-val">42%</div>
-                <div class="stat-label">échouent par manque de marché</div>
-            </div>
-            <div class="stat-block">
-                <div class="stat-val">2-3</div>
-                <div class="stat-label">cofondateurs idéalement</div>
-            </div>
-        </div>
-    </div>
+<!-- CH1: ESPRIT ENTREPRENEURIAL -->
+<section id="esprit">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 01</span>
+<h2>L'Esprit <span class="gr">Entrepreneurial</span></h2>
+<p>Comprendre ce qui distingue une startup d'une entreprise classique et developper le bon mindset.</p>
+</div>
+<div class="content-block">
+<h3>Startup vs Entreprise Classique</h3>
+<p>Une startup n'est pas simplement une petite entreprise. C'est une <strong>organisation temporaire</strong> conçue pour chercher un business model repetable et scalable, dans des conditions d'extreme incertitude. Contrairement a une entreprise classique qui execute un modele connu, la startup <strong>explore</strong> et <strong>decouvre</strong>.</p>
+<table class="tbl">
+<thead><tr><th>Critere</th><th>Startup</th><th>Entreprise Classique</th></tr></thead>
+<tbody>
+<tr><td>Objectif</td><td>Croissance exponentielle</td><td>Croissance lineaire stable</td></tr>
+<tr><td>Business model</td><td>A decouvrir / valider</td><td>Connu et eprouve</td></tr>
+<tr><td>Risque</td><td>Tres eleve</td><td>Modere</td></tr>
+<tr><td>Financement</td><td>Capital-risque, levees</td><td>Prets bancaires, fonds propres</td></tr>
+<tr><td>Horizon</td><td>Exit (acquisition, IPO)</td><td>Perennite long terme</td></tr>
+</tbody>
+</table>
+</div>
+<div class="content-block">
+<h3>Les Qualites d'un Entrepreneur</h3>
+<div class="grid g3">
+<div class="card">
+<div class="card-icon r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+<h3>Resilience</h3>
+<p>Capacite a rebondir apres les echecs. 90% des startups echouent — la resilience est votre arme principale.</p>
+</div>
+<div class="card">
+<div class="card-icon v"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+<h3>Vision</h3>
+<p>Voir le monde tel qu'il pourrait etre, pas tel qu'il est. Anticiper les tendances et imaginer les solutions futures.</p>
+</div>
+<div class="card">
+<div class="card-icon g"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+<h3>Execution</h3>
+<p>Les idees ne valent rien sans execution. Capacite a transformer une vision en actions concretes et mesurables.</p>
+</div>
+<div class="card">
+<div class="card-icon w"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
+<h3>Adaptabilite</h3>
+<p>Savoir pivoter quand les donnees le demandent. Rester attache au probleme, pas a la solution.</p>
+</div>
+<div class="card">
+<div class="card-icon r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+<h3>Leadership</h3>
+<p>Inspirer une equipe, convaincre des investisseurs, attirer des talents — tout commence par le leadership.</p>
+</div>
+<div class="card">
+<div class="card-icon v"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+<h3>Data-Driven</h3>
+<p>Prendre des decisions basees sur les donnees, pas sur l'intuition seule. Mesurer, analyser, iterer.</p>
+</div>
+</div>
+</div>
+<div class="highlight-box">
+<p><strong>Mythes de l'entrepreneuriat :</strong> Non, il ne faut pas etre un genie solitaire. Les meilleures startups sont construites par des equipes complementaires. L'age moyen d'un fondateur a succes est de 45 ans, pas 20.</p>
+</div>
+</div>
 </section>
 
+<!-- CH2: TROUVER ET VALIDER SON IDEE -->
+<section id="idee" class="alt-bg">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 02</span>
+<h2>Trouver et <span class="gr">Valider</span> son Idee</h2>
+<p>Identifier un vrai probleme et valider que des gens sont prets a payer pour votre solution.</p>
+</div>
+<div class="content-block">
+<h3>Identifier un Vrai Probleme</h3>
+<p>Les meilleures startups naissent d'un <strong>probleme vecu personnellement</strong> par les fondateurs. La premiere etape est d'identifier une douleur reelle, frequente et suffisamment intense pour que les gens cherchent activement une solution.</p>
+<h4>Techniques d'ideation</h4>
+<ul>
+<li><strong>Observation :</strong> Quels processus sont inefficaces dans votre quotidien professionnel ?</li>
+<li><strong>Design Thinking :</strong> Empathie → Definition → Ideation → Prototype → Test</li>
+<li><strong>Jobs-to-be-Done :</strong> Quel "travail" le client essaie-t-il d'accomplir ?</li>
+<li><strong>Tendances :</strong> Quelles evolutions technologiques ou societales creent de nouveaux besoins ?</li>
+</ul>
+</div>
+<div class="content-block">
+<h3>Etude de Marche et Validation</h3>
+<p>Avant de coder quoi que ce soit, validez votre hypothese. Menez au minimum <strong>30 entretiens utilisateurs</strong> pour comprendre le probleme en profondeur.</p>
+<div class="grid g2">
+<div class="card">
+<h3>Analyse Concurrentielle</h3>
+<p>Identifiez les concurrents directs et indirects. Analysez leurs forces et faiblesses. Trouvez votre angle d'attaque unique. Un marche sans concurrents est souvent un marche sans demande.</p>
+</div>
+<div class="card">
+<h3>Le Lean Canvas</h3>
+<p>Outil de synthese sur une page : Probleme, Solution, Proposition de valeur unique, Avantage competitif, Segments clients, Metriques cles, Canaux, Structure de couts, Sources de revenus.</p>
+</div>
+</div>
+</div>
+<div class="highlight-box">
+<p><strong>Regle d'or :</strong> Ne demandez jamais "Est-ce que vous utiliseriez ce produit ?" — les gens mentent. Demandez plutot "Comment gerez-vous ce probleme aujourd'hui ? Combien cela vous coute-t-il ?"</p>
+</div>
+</div>
+</section>
+
+<!-- CH3: BUSINESS MODEL -->
+<section id="business">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 03</span>
+<h2>Le <span class="gr">Business Model</span></h2>
+<p>Definir comment votre startup va creer, delivrer et capturer de la valeur.</p>
+</div>
+<div class="content-block">
+<h3>Modeles de Revenus</h3>
+<div class="grid g3">
+<div class="card">
+<div class="card-icon r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+<h3>SaaS (Abonnement)</h3>
+<p>Revenus recurrents mensuels/annuels. Modele roi des startups tech. Metriques cles : MRR, churn, LTV. Exemples : Slack, Notion, Salesforce.</p>
+</div>
+<div class="card">
+<div class="card-icon v"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+<h3>Marketplace</h3>
+<p>Commission sur les transactions entre acheteurs et vendeurs. Defi : le probleme de la poule et l'oeuf. Exemples : Airbnb, Uber, Leboncoin.</p>
+</div>
+<div class="card">
+<div class="card-icon g"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div>
+<h3>Freemium</h3>
+<p>Version gratuite limitee + version premium payante. Taux de conversion typique : 2-5%. Exemples : Spotify, Dropbox, Canva.</p>
+</div>
+<div class="card">
+<div class="card-icon w"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+<h3>E-commerce / D2C</h3>
+<p>Vente directe au consommateur. Marges plus elevees sans intermediaires. Exemples : Warby Parker, Glossier, Jimmy Fairly.</p>
+</div>
+<div class="card">
+<div class="card-icon r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+<h3>API / Infrastructure</h3>
+<p>Facturation a l'usage pour les developpeurs et entreprises. Exemples : Stripe, Twilio, AWS.</p>
+</div>
+<div class="card">
+<div class="card-icon v"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.49m-8.48-.01a6 6 0 010-8.49m11.31-2.82a10 10 0 010 14.14m-14.14 0a10 10 0 010-14.14"/></svg></div>
+<h3>Publicite / Donnees</h3>
+<p>Monetisation de l'audience ou des donnees. Necessite un volume massif. Exemples : Google, Meta, LinkedIn.</p>
+</div>
+</div>
+</div>
+<div class="content-block">
+<h3>Proposition de Valeur Unique</h3>
+<p>Votre proposition de valeur doit repondre a cette question en une phrase : <strong>"Pourquoi un client devrait-il choisir votre solution plutot qu'une alternative ?"</strong> Elle doit etre claire, specifique et differenciante.</p>
+</div>
+</div>
+</section>
+
+<!-- CH4: MVP -->
+<section id="mvp" class="alt-bg">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 04</span>
+<h2>Construire son <span class="gr">MVP</span></h2>
+<p>Le Minimum Viable Product : construire le minimum pour apprendre le maximum.</p>
+</div>
+<div class="content-block">
+<h3>Philosophie du MVP</h3>
+<p>Le MVP n'est pas un produit "au rabais". C'est la <strong>plus petite experience</strong> que vous pouvez mener pour valider ou invalider votre hypothese principale. L'objectif n'est pas de construire, mais d'<strong>apprendre</strong>.</p>
+<h4>Types de MVP</h4>
+<div class="grid g2">
+<div class="card">
+<h3>Landing Page</h3>
+<p>Une simple page web decrivant votre produit avec un bouton d'inscription. Mesurez le taux de conversion pour evaluer l'interet. Cout : quasi nul. Temps : 1 jour.</p>
+</div>
+<div class="card">
+<h3>Wizard of Oz</h3>
+<p>L'utilisateur pense utiliser un produit automatise, mais en realite tout est fait manuellement en coulisses. Validez la demande avant d'investir dans la tech.</p>
+</div>
+<div class="card">
+<h3>Concierge MVP</h3>
+<p>Service entierement manuel et personnalise pour un petit nombre de clients. Comprenez intimement les besoins avant d'automatiser.</p>
+</div>
+<div class="card">
+<h3>Prototype Interactif</h3>
+<p>Maquette cliquable (Figma, InVision) qui simule l'experience. Testez l'UX et le flux sans ecrire une ligne de code.</p>
+</div>
+</div>
+</div>
+<div class="content-block">
+<h3>Outils No-Code / Low-Code</h3>
+<table class="tbl">
+<thead><tr><th>Outil</th><th>Type</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td>Bubble</td><td>Web app builder</td><td>Applications web complexes sans code</td></tr>
+<tr><td>Webflow</td><td>Site builder</td><td>Sites marketing et landing pages</td></tr>
+<tr><td>Airtable</td><td>Base de donnees</td><td>Backend leger et gestion de donnees</td></tr>
+<tr><td>Zapier / Make</td><td>Automatisation</td><td>Connecter des outils entre eux</td></tr>
+<tr><td>Stripe</td><td>Paiement</td><td>Accepter les paiements en ligne</td></tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-box">
+<p><strong>Exemples celebres :</strong> Dropbox a commence avec une simple video demo. Airbnb a commence en louant des matelas gonflables. Zappos achetait manuellement les chaussures en magasin avant de les expedier.</p>
+</div>
+</div>
+</section>
+
+<!-- CH5: PRODUCT-MARKET FIT -->
+<section id="pmf">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 05</span>
+<h2><span class="gr">Product-Market</span> Fit</h2>
+<p>Le moment ou votre produit repond parfaitement aux besoins du marche.</p>
+</div>
+<div class="content-block">
+<h3>Comment le Mesurer</h3>
+<p>Le PMF est le <strong>Saint Graal</strong> de toute startup. Avant de l'atteindre, rien d'autre ne compte. Apres l'avoir atteint, tout s'accelere.</p>
+<div class="grid g3">
+<div class="card">
+<div class="card-icon r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
+<h3>Sean Ellis Test</h3>
+<p>Demandez : "Comment vous sentiriez-vous si vous ne pouviez plus utiliser ce produit ?" Si 40%+ repondent "tres decu", vous avez le PMF.</p>
+</div>
+<div class="card">
+<div class="card-icon v"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+<h3>Retention</h3>
+<p>Si vos utilisateurs reviennent naturellement sans que vous ayez a les relancer, c'est un signal fort de PMF. Analysez les cohortes.</p>
+</div>
+<div class="card">
+<div class="card-icon g"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+<h3>Bouche-a-Oreille</h3>
+<p>Les utilisateurs recommandent spontanement votre produit. Votre croissance organique depasse votre croissance payante.</p>
+</div>
+</div>
+</div>
+<div class="content-block">
+<h3>Pivoter ou Perseverer</h3>
+<p>Si apres plusieurs iterations vous n'atteignez pas le PMF, il est peut-etre temps de <strong>pivoter</strong>. Un pivot n'est pas un echec — c'est un apprentissage. Twitter etait un service de podcast (Odeo). Slack etait un jeu video (Glitch). Instagram etait un reseau social de check-in (Burbn).</p>
+</div>
+</div>
+</section>
+
+<!-- CH6: JURIDIQUE -->
+<section id="juridique" class="alt-bg">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 06</span>
+<h2>Aspects <span class="gr">Juridiques</span></h2>
+<p>Les fondations legales de votre startup en France.</p>
+</div>
+<div class="content-block">
+<h3>Statuts Juridiques en France</h3>
+<table class="tbl">
+<thead><tr><th>Forme</th><th>Associes</th><th>Capital Min.</th><th>Ideal pour</th></tr></thead>
+<tbody>
+<tr><td><strong>SAS</strong></td><td>2+</td><td>1 €</td><td>Startups avec plusieurs fondateurs, levee de fonds</td></tr>
+<tr><td><strong>SASU</strong></td><td>1</td><td>1 €</td><td>Fondateur solo, flexibilite maximale</td></tr>
+<tr><td><strong>SARL</strong></td><td>2-100</td><td>1 €</td><td>Petites structures, cadre plus rigide</td></tr>
+<tr><td><strong>Auto-entrepreneur</strong></td><td>1</td><td>0 €</td><td>Tester une idee, freelance, faible CA</td></tr>
+</tbody>
+</table>
+<div class="highlight-box">
+<p><strong>Conseil :</strong> La <strong>SAS</strong> est le statut privilegie par les investisseurs grace a sa flexibilite statutaire et la facilite de creation d'actions. Si vous envisagez une levee de fonds, choisissez la SAS.</p>
+</div>
+</div>
+<div class="content-block">
+<h3>Points Essentiels</h3>
+<div class="grid g2">
+<div class="card">
+<h3>Pacte d'Associes</h3>
+<p>Document crucial entre cofondateurs : repartition du capital, clause de vesting (4 ans avec cliff d'1 an), droit de preemption, gestion des departs, clauses de non-concurrence.</p>
+</div>
+<div class="card">
+<h3>Propriete Intellectuelle</h3>
+<p>Protegez vos actifs : marque a l'INPI (~250€), brevets si innovation technique, contrats de cession de PI avec les prestataires et employes.</p>
+</div>
+<div class="card">
+<h3>RGPD et Conformite</h3>
+<p>Obligatoire des le jour 1 : politique de confidentialite, consentement explicite, DPO si traitement de donnees sensibles, registre des traitements.</p>
+</div>
+<div class="card">
+<h3>Assurances</h3>
+<p>RC Pro obligatoire, cyber-assurance recommandee, assurance homme-cle pour les fondateurs. Anticipez les risques legaux.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CH7: FINANCEMENT -->
 <section id="financement">
-    <div class="container">
-        <div class="section-title">
-            <h2>Les Étapes de Financement</h2>
-            <p>Du bootstrapping à la Série A et au-delà.</p>
-        </div>
-        <div class="funding-stages">
-            <div class="funding-card">
-                <div class="funding-amount">0 — 50K €</div>
-                <h3>Pré-amorçage</h3>
-                <p>Épargne personnelle, love money (famille et amis), aides BPI, concours de startups et incubateurs. Validez votre concept.</p>
-            </div>
-            <div class="funding-card">
-                <div class="funding-amount">50K — 500K €</div>
-                <h3>Amorçage (Seed)</h3>
-                <p>Business Angels, fonds d'amorçage, crowdfunding equity. Développez votre MVP et trouvez vos premiers utilisateurs payants.</p>
-            </div>
-            <div class="funding-card">
-                <div class="funding-amount">500K — 5M €</div>
-                <h3>Série A</h3>
-                <p>Fonds de Venture Capital. Prouvez votre product-market fit avec des métriques solides et préparez le passage à l'échelle.</p>
-            </div>
-            <div class="funding-card">
-                <div class="funding-amount">5M+ €</div>
-                <h3>Série B et au-delà</h3>
-                <p>Croissance internationale, acquisitions, consolidation du marché. Préparez l'entreprise pour l'hypercroissance ou l'introduction en bourse.</p>
-            </div>
-        </div>
-    </div>
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 07</span>
+<h2><span class="gr">Financement</span></h2>
+<p>Du bootstrapping a la Serie C : toutes les options pour financer votre croissance.</p>
+</div>
+<div class="content-block">
+<h3>Les Etapes de Financement</h3>
+<div class="grid g3">
+<div class="funding-card">
+<div class="funding-amount">0 — 50K €</div>
+<h3>Pre-amorçage</h3>
+<p>Epargne personnelle, love money (famille/amis), concours startups, aides regionales. Objectif : valider le concept et construire un prototype.</p>
+</div>
+<div class="funding-card">
+<div class="funding-amount">50K — 500K €</div>
+<h3>Amorçage (Seed)</h3>
+<p>Business Angels, fonds d'amorçage (Kima Ventures, Daphni), crowdfunding equity. Objectif : MVP, premiers clients payants, equipe fondatrice.</p>
+</div>
+<div class="funding-card">
+<div class="funding-amount">500K — 5M €</div>
+<h3>Serie A</h3>
+<p>Venture Capital (Partech, Elaia, Breega). Objectif : prouver le PMF avec des metriques solides, preparer le scaling.</p>
+</div>
+<div class="funding-card">
+<div class="funding-amount">5M — 30M €</div>
+<h3>Serie B</h3>
+<p>Fonds de growth (Eurazeo, Idinvest). Objectif : acceleration internationale, recrutement massif, consolidation du marche.</p>
+</div>
+<div class="funding-card">
+<div class="funding-amount">30M+ €</div>
+<h3>Serie C et au-dela</h3>
+<p>Late-stage VC, fonds souverains, pre-IPO. Objectif : domination du marche, preparation a l'IPO ou acquisition strategique.</p>
+</div>
+</div>
+</div>
+<div class="content-block">
+<h3>Aides Publiques en France</h3>
+<div class="grid g2">
+<div class="card">
+<h3>BPI France</h3>
+<p>Prets d'honneur (jusqu'a 45K€ sans garantie), Bourse French Tech (30K€), aides a l'innovation. Premier reflexe pour tout entrepreneur francais.</p>
+</div>
+<div class="card">
+<h3>CIR / CII / JEI</h3>
+<p>Credit d'Impot Recherche (30% des depenses R&D), Credit d'Impot Innovation (20%), Statut Jeune Entreprise Innovante (exonerations sociales et fiscales).</p>
+</div>
+</div>
+</div>
+</div>
 </section>
 
-<section id="inspiration" style="background: rgba(24,24,27,.6);">
-    <div class="container">
-        <div class="section-title">
-            <h2>Inspiration</h2>
-            <p>Des paroles d'entrepreneurs qui ont changé la donne.</p>
-        </div>
-        <div class="grid grid-2">
-            <div class="quote-card">
-                <p class="quote-text">« Votre travail va remplir une grande partie de votre vie, et la seule façon d'être vraiment satisfait est de faire ce que vous croyez être un excellent travail. »</p>
-                <p class="quote-author">— Steve Jobs, cofondateur d'Apple</p>
-            </div>
-            <div class="quote-card">
-                <p class="quote-text">« Le plus grand risque est de ne prendre aucun risque. Dans un monde qui change très vite, la seule stratégie garantie d'échouer est de ne pas prendre de risques. »</p>
-                <p class="quote-author">— Mark Zuckerberg, fondateur de Meta</p>
-            </div>
-            <div class="quote-card">
-                <p class="quote-text">« Ne cherchez pas les clients pour votre produit, cherchez les produits pour vos clients. »</p>
-                <p class="quote-author">— Seth Godin, entrepreneur et auteur</p>
-            </div>
-            <div class="quote-card">
-                <p class="quote-text">« L'entrepreneur voit des opportunités là où les autres ne voient que des problèmes. »</p>
-                <p class="quote-author">— Michael Gerber, auteur de The E-Myth</p>
-            </div>
-        </div>
-    </div>
+<!-- CH8: EQUIPE -->
+<section id="equipe" class="alt-bg">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 08</span>
+<h2>Constituer son <span class="gr">Equipe</span></h2>
+<p>L'equipe est le facteur #1 de succes ou d'echec d'une startup.</p>
+</div>
+<div class="content-block">
+<h3>Les Roles Cles</h3>
+<table class="tbl">
+<thead><tr><th>Role</th><th>Mission</th><th>Profil</th></tr></thead>
+<tbody>
+<tr><td><strong>CEO</strong></td><td>Vision, strategie, levee de fonds</td><td>Leadership, communication, resilience</td></tr>
+<tr><td><strong>CTO</strong></td><td>Architecture technique, equipe dev</td><td>Expert tech, pragmatique, scalabilite</td></tr>
+<tr><td><strong>CMO</strong></td><td>Acquisition, branding, growth</td><td>Data-driven, creatif, growth hacker</td></tr>
+<tr><td><strong>CPO</strong></td><td>Produit, UX, roadmap</td><td>Empathie utilisateur, priorisation</td></tr>
+<tr><td><strong>CFO</strong></td><td>Finance, reporting, conformite</td><td>Rigueur, previsions, relations investisseurs</td></tr>
+</tbody>
+</table>
+</div>
+<div class="content-block">
+<h3>Repartition du Capital</h3>
+<p>Sujet sensible mais crucial. Regles cles :</p>
+<ul>
+<li><strong>Vesting sur 4 ans</strong> avec cliff d'1 an — protege l'entreprise si un cofondateur part tot</li>
+<li><strong>Repartition equitable ≠ egalitaire</strong> — basee sur l'apport en competences, temps, risque et capital</li>
+<li><strong>Pool BSPCE</strong> — reservez 10-15% pour les futurs employes cles (stock options a la francaise)</li>
+<li><strong>Evitez le 50/50</strong> — prevoyez un mecanisme de decision en cas de desaccord</li>
+</ul>
+</div>
+<div class="content-block">
+<h3>Culture d'Entreprise</h3>
+<div class="grid g3">
+<div class="card">
+<div class="card-icon r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+<h3>Mission-Driven</h3>
+<p>Definissez une mission claire qui transcende le produit. Les meilleurs talents rejoignent une cause, pas un salaire.</p>
+</div>
+<div class="card">
+<div class="card-icon v"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+<h3>Transparence</h3>
+<p>Partagez les chiffres, les defis, les decisions. La transparence construit la confiance et l'engagement.</p>
+</div>
+<div class="card">
+<div class="card-icon g"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+<h3>Autonomie</h3>
+<p>Donnez les objectifs, pas les methodes. Les meilleurs performeurs ont besoin de liberte et de responsabilite.</p>
+</div>
+</div>
+</div>
+</div>
 </section>
 
+<!-- CH9: GROWTH -->
+<section id="growth">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 09</span>
+<h2><span class="gr">Growth</span> et Acquisition</h2>
+<p>Les strategies pour acquerir, activer et retenir vos utilisateurs.</p>
+</div>
+<div class="content-block">
+<h3>Le Framework AARRR (Pirate Metrics)</h3>
+<div class="steps">
+<div class="step-item">
+<div class="step-dot d-r">A</div>
+<div class="step-content">
+<h4>Acquisition</h4>
+<p>Comment les utilisateurs vous decouvrent : SEO, content marketing, publicite payante (Google Ads, Meta Ads), reseaux sociaux, partnerships. Objectif : volume et qualite du trafic.</p>
+</div>
+</div>
+<div class="step-item">
+<div class="step-dot d-v">A</div>
+<div class="step-content">
+<h4>Activation</h4>
+<p>La premiere experience positive : onboarding fluide, "aha moment" rapide. Si l'utilisateur ne comprend pas la valeur en 30 secondes, vous l'avez perdu.</p>
+</div>
+</div>
+<div class="step-item">
+<div class="step-dot d-g">R</div>
+<div class="step-content">
+<h4>Retention</h4>
+<p>Les utilisateurs reviennent regulierement. C'est LA metrique la plus importante. Sans retention, l'acquisition est un seau perce.</p>
+</div>
+</div>
+<div class="step-item">
+<div class="step-dot d-w">R</div>
+<div class="step-content">
+<h4>Referral</h4>
+<p>Les utilisateurs recommandent le produit. Programmes de parrainage, viralite native, NPS eleve. Le meilleur canal d'acquisition est gratuit.</p>
+</div>
+</div>
+<div class="step-item">
+<div class="step-dot d-r">R</div>
+<div class="step-content">
+<h4>Revenue</h4>
+<p>Monetisation effective. Optimisation du pricing, upsell, cross-sell. Trouvez le bon equilibre entre valeur delivree et prix demande.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="content-block">
+<h3>Canaux d'Acquisition</h3>
+<div class="grid g2">
+<div class="card">
+<h3>SEO et Content Marketing</h3>
+<p>Strategie long terme mais ROI exceptionnel. Creez du contenu de qualite qui repond aux questions de vos clients cibles. Blog, guides, outils gratuits, etudes de cas. Canal principal de HubSpot, Ahrefs, Buffer.</p>
+</div>
+<div class="card">
+<h3>Growth Hacking</h3>
+<p>Techniques creatives et non conventionnelles pour accelerer la croissance. A/B testing systematique, boucles virales, scraping ethique, automatisation. Hotmail a ajoute "PS: I love you" a chaque email — 12M d'utilisateurs en 18 mois.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CH10: KPI -->
+<section id="kpi" class="alt-bg">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 10</span>
+<h2>Metriques et <span class="gr">KPI</span></h2>
+<p>Les chiffres essentiels pour piloter votre startup.</p>
+</div>
+<div class="content-block">
+<h3>Metriques Financieres</h3>
+<div class="metrics">
+<div class="metric">
+<div class="metric-val">MRR</div>
+<div class="metric-label">Monthly Recurring Revenue</div>
+</div>
+<div class="metric">
+<div class="metric-val">ARR</div>
+<div class="metric-label">Annual Recurring Revenue</div>
+</div>
+<div class="metric">
+<div class="metric-val">CAC</div>
+<div class="metric-label">Cout d'Acquisition Client</div>
+</div>
+<div class="metric">
+<div class="metric-val">LTV</div>
+<div class="metric-label">Lifetime Value</div>
+</div>
+</div>
+<table class="tbl">
+<thead><tr><th>Metrique</th><th>Formule</th><th>Cible</th></tr></thead>
+<tbody>
+<tr><td><strong>LTV/CAC Ratio</strong></td><td>Lifetime Value / Cout d'Acquisition</td><td>&gt; 3x (chaque client rapporte 3x ce qu'il coute)</td></tr>
+<tr><td><strong>Churn Rate</strong></td><td>Clients perdus / Total clients</td><td>&lt; 5% mensuel pour le B2C, &lt; 2% pour le B2B</td></tr>
+<tr><td><strong>Burn Rate</strong></td><td>Depenses mensuelles nettes</td><td>Correspond au runway souhaite (18-24 mois)</td></tr>
+<tr><td><strong>Runway</strong></td><td>Tresorerie / Burn Rate</td><td>18-24 mois de visibilite minimum</td></tr>
+<tr><td><strong>Net Revenue Retention</strong></td><td>(MRR debut + expansion - churn) / MRR debut</td><td>&gt; 120% (les clients existants paient plus)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="content-block">
+<h3>Unit Economics</h3>
+<p>Les unit economics sont le <strong>test de realite</strong> de votre business model. Si chaque client acquis vous coute plus qu'il ne rapporte, la croissance ne fait qu'accelerer vos pertes.</p>
+<div class="highlight-box">
+<p><strong>Regle d'or :</strong> Votre LTV doit etre au minimum <strong>3 fois superieure</strong> a votre CAC. Visez un payback period (temps pour recuperer le CAC) de moins de 12 mois.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CH11: LEVEE DE FONDS EN DETAIL -->
+<section id="levee">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 11</span>
+<h2>Levee de <span class="gr">Fonds</span> en Detail</h2>
+<p>Le processus complet pour lever des fonds aupres d'investisseurs.</p>
+</div>
+<div class="content-block">
+<h3>Preparer sa Levee</h3>
+<p>Une levee de fonds prend en moyenne <strong>4 a 6 mois</strong>. Commencez la preparation au moins 6 mois avant d'avoir besoin des fonds.</p>
+<h4>Le Pitch Deck Ideal (10-15 slides)</h4>
+<ol>
+<li><strong>Probleme</strong> — La douleur que vous resolvez</li>
+<li><strong>Solution</strong> — Votre approche unique</li>
+<li><strong>Marche</strong> — TAM, SAM, SOM</li>
+<li><strong>Produit</strong> — Demo ou screenshots</li>
+<li><strong>Traction</strong> — Metriques cles et croissance</li>
+<li><strong>Business Model</strong> — Comment vous gagnez de l'argent</li>
+<li><strong>Concurrence</strong> — Positionnement et avantages</li>
+<li><strong>Equipe</strong> — Pourquoi vous etes les bonnes personnes</li>
+<li><strong>Financier</strong> — Projections sur 3 ans</li>
+<li><strong>Ask</strong> — Montant recherche et utilisation des fonds</li>
+</ol>
+</div>
+<div class="content-block">
+<h3>Le Processus</h3>
+<div class="grid g2">
+<div class="card">
+<h3>Due Diligence</h3>
+<p>L'investisseur examine tout : comptes, contrats, PI, code source, metriques, equipe, clients. Preparez une data room propre et organisee sur Google Drive ou Notion des le depart.</p>
+</div>
+<div class="card">
+<h3>Term Sheet et Valorisation</h3>
+<p>Document non-contraignant fixant les termes : valorisation pre-money, montant leve, type d'actions, droits de vote, anti-dilution, liquidation preference. Faites-vous accompagner par un avocat specialise.</p>
+</div>
+</div>
+</div>
+<div class="highlight-box">
+<p><strong>Pieges a eviter :</strong> Ne levez pas trop tot (dilution excessive), ni trop tard (position de faiblesse). Ne surevauez pas (la prochaine levee sera difficile). Ne negligez pas les termes pour la valorisation — une preference de liquidation 2x peut annuler tout votre upside.</p>
+</div>
+</div>
+</section>
+
+<!-- CH12: SCALER -->
+<section id="scale" class="alt-bg">
+<div class="container">
+<div class="section-header">
+<span class="section-label">Chapitre 12</span>
+<h2><span class="gr">Scaler</span> sa Startup</h2>
+<p>De startup a scale-up : gerer l'hypercroissance et preparer l'avenir.</p>
+</div>
+<div class="content-block">
+<h3>De Startup a Scale-Up</h3>
+<p>Le passage au scale est un changement fondamental. Ce qui fonctionnait a 10 personnes ne fonctionne plus a 100. Les processus informels doivent etre structures sans tuer l'agilite.</p>
+<div class="grid g3">
+<div class="card">
+<div class="card-icon r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+<h3>Internationalisation</h3>
+<p>Choisir ses marches cibles, adapter le produit (localisation, conformite locale), constituer des equipes sur place. Commencez par un marche test avant de deployer largement.</p>
+</div>
+<div class="card">
+<div class="card-icon v"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+<h3>Processus et Automatisation</h3>
+<p>Documentez et automatisez tout ce qui est repetitif. CRM, onboarding, support, reporting. Chaque processus manuel est un frein a la scalabilite.</p>
+</div>
+<div class="card">
+<div class="card-icon g"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+<h3>Recrutement a Echelle</h3>
+<p>Structurez votre processus RH : fiches de poste claires, grilles d'evaluation, onboarding standardise. La qualite du recrutement determine votre trajectoire.</p>
+</div>
+</div>
+</div>
+<div class="content-block">
+<h3>Exit Strategies</h3>
+<div class="grid g2">
+<div class="card">
+<h3>Acquisition</h3>
+<p>Rachat par un acteur plus gros (Google, Microsoft, etc.) ou par un concurrent. Exit le plus courant : 90% des exits sont des acquisitions. Valorisation typique : 3-10x le chiffre d'affaires annuel.</p>
+</div>
+<div class="card">
+<h3>Introduction en Bourse (IPO)</h3>
+<p>Moins de 1% des startups arrivent jusqu'a l'IPO. Necessite un CA significatif (50M+€), une croissance soutenue, et une equipe de direction experimentee. Processus de 12-18 mois.</p>
+</div>
+</div>
+</div>
+<div class="highlight-box">
+<p><strong>Le mot de la fin :</strong> Scaler ne signifie pas seulement grandir en taille. C'est creer une organisation capable de delivrer la meme qualite de produit et de service a 10x la taille actuelle. La culture, les processus et les personnes sont plus importants que jamais.</p>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
 <section>
-    <div class="container">
-        <div class="cta">
-            <h2>Prêt à Vous Lancer ?</h2>
-            <p>L'écosystème startup français n'a jamais été aussi dynamique. C'est le moment de transformer votre idée en entreprise.</p>
-            <a href="#etapes" class="btn btn-primary">Revoir les Étapes</a>
-        </div>
-    </div>
+<div class="container">
+<div style="text-align:center;padding:5rem 2rem;background:linear-gradient(135deg,rgba(225,29,72,.08),rgba(139,92,246,.06));border-radius:var(--radius)">
+<h2 style="font-size:2rem;margin-bottom:1rem;font-weight:800">Pret a Vous Lancer ?</h2>
+<p style="color:var(--text-muted);max-width:600px;margin:0 auto 2rem;font-size:1rem">L'ecosysteme startup francais n'a jamais ete aussi dynamique. Station F, La French Tech, BPI — les ressources sont la. Il ne manque que vous.</p>
+<a href="#esprit" class="btn btn-primary">Relire le Guide</a>
+</div>
+</div>
 </section>
 
 <footer>
-    <p>© 2026 StartUp — Guide Entrepreneur en Français. Hébergé sur GitHub Pages.</p>
+<p>&copy; 2026 StartUp.guide — Guide Complet Entrepreneur en Francais.</p>
+<p style="margin-top:.5rem">Concu comme ressource professionnelle pour les entrepreneurs francophones.</p>
 </footer>
 
+</div><!-- end page-content -->
 </body>
 </html>
