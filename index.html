@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lancer sa Startup — Guide Complet pour Entrepreneurs</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #e11d48;
+            --primary-light: #fb7185;
+            --accent: #8b5cf6;
+            --accent-light: #a78bfa;
+            --success: #10b981;
+            --bg: #09090b;
+            --bg-card: #18181b;
+            --bg-card-hover: #1f1f23;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --border: #27272a;
+            --radius: 16px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(9, 9, 11, .85);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1200px; margin: auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+        .logo { font-weight: 900; font-size: 1.3rem; text-decoration: none; }
+        .logo .red { color: var(--primary); }
+        .logo .purple { color: var(--accent); }
+        nav ul { list-style: none; display: flex; gap: 2rem; }
+        nav a { color: var(--text-muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+        nav a:hover { color: #fff; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 6rem 2rem 4rem;
+            background:
+                radial-gradient(ellipse at 25% 50%, rgba(225,29,72,.1) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 30%, rgba(139,92,246,.08) 0%, transparent 50%);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 1.05; margin-bottom: 1.5rem; }
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2.5rem; }
+
+        .btn {
+            display: inline-block; padding: .9rem 2.4rem; border-radius: 99px;
+            font-weight: 700; text-decoration: none; font-size: 1rem; transition: transform .2s, box-shadow .2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; box-shadow: 0 4px 30px rgba(225,29,72,.3); }
+        .btn-outline { border: 2px solid var(--border); color: var(--text); margin-left: 1rem; }
+        .btn-outline:hover { border-color: var(--accent-light); }
+
+        .badge {
+            display: inline-block; padding: .4rem 1rem; border-radius: 99px; font-size: .8rem;
+            background: rgba(225,29,72,.1); color: var(--primary-light); border: 1px solid rgba(225,29,72,.25);
+            margin-bottom: 1.5rem; font-weight: 600;
+        }
+
+        /* SECTIONS */
+        section { padding: 6rem 2rem; }
+        .container { max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 4rem; }
+        .section-title h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: .75rem; }
+        .section-title p { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* GRID */
+        .grid { display: grid; gap: 1.5rem; }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: transform .25s, border-color .25s, background .25s;
+        }
+        .card:hover { transform: translateY(-4px); border-color: var(--primary); background: var(--bg-card-hover); }
+        .card-icon {
+            width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1.25rem;
+        }
+        .card-icon.red { background: rgba(225,29,72,.1); }
+        .card-icon.purple { background: rgba(139,92,246,.1); }
+        .card-icon.green { background: rgba(16,185,129,.1); }
+        .card h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+        .card p { color: var(--text-muted); font-size: .93rem; }
+
+        /* STEPS */
+        .steps { counter-reset: step; }
+        .step-item {
+            display: grid; grid-template-columns: 80px 1fr; gap: 2rem;
+            margin-bottom: 3rem; align-items: start;
+        }
+        .step-num {
+            counter-increment: step;
+            width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff; box-shadow: 0 8px 30px rgba(225,29,72,.25);
+        }
+        .step-content h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+        .step-content p { color: var(--text-muted); font-size: .95rem; margin-bottom: .75rem; }
+        .step-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+        .step-tag {
+            padding: .2rem .7rem; border-radius: 6px; font-size: .75rem; font-weight: 600;
+            background: rgba(139,92,246,.1); color: var(--accent-light); border: 1px solid rgba(139,92,246,.2);
+        }
+
+        /* STAT BLOCKS */
+        .stats-row {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .stat-block {
+            text-align: center; padding: 2.5rem 1.5rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            position: relative; overflow: hidden;
+        }
+        .stat-block::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        .stat-val {
+            font-size: 3rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-label { color: var(--text-muted); font-size: .9rem; margin-top: .5rem; }
+
+        /* FUNDING */
+        .funding-stages {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;
+        }
+        .funding-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 2rem; position: relative; overflow: hidden;
+            transition: transform .25s, border-color .25s;
+        }
+        .funding-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .funding-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        }
+        .funding-card:nth-child(1)::before { background: var(--primary); }
+        .funding-card:nth-child(2)::before { background: var(--accent); }
+        .funding-card:nth-child(3)::before { background: var(--success); }
+        .funding-card:nth-child(4)::before { background: #f59e0b; }
+        .funding-amount { font-size: 1.5rem; font-weight: 800; color: var(--accent-light); margin-bottom: .25rem; }
+        .funding-card h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+        .funding-card p { color: var(--text-muted); font-size: .88rem; }
+
+        /* QUOTES */
+        .quote-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 2rem; position: relative;
+        }
+        .quote-card::before {
+            content: '"'; position: absolute; top: .5rem; left: 1.5rem;
+            font-size: 4rem; color: var(--primary); opacity: .3; font-family: Georgia, serif; line-height: 1;
+        }
+        .quote-text { font-style: italic; color: var(--text); padding-left: 1rem; margin-bottom: 1rem; }
+        .quote-author { color: var(--text-muted); font-size: .85rem; padding-left: 1rem; }
+
+        /* CTA */
+        .cta {
+            text-align: center; padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(225,29,72,.08), rgba(139,92,246,.06));
+            border-radius: var(--radius); margin: 2rem auto; max-width: 1200px;
+        }
+        .cta h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .cta p { color: var(--text-muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+        footer {
+            text-align: center; padding: 3rem 2rem;
+            border-top: 1px solid var(--border); color: var(--text-muted); font-size: .85rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .btn-outline { margin-left: 0; margin-top: .75rem; display: block; }
+            .step-item { grid-template-columns: 1fr; }
+            .step-num { width: 56px; height: 56px; font-size: 1.3rem; border-radius: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="logo"><span class="red">Start</span><span class="purple">Up</span></a>
+        <ul>
+            <li><a href="#etapes">Étapes</a></li>
+            <li><a href="#piliers">Piliers</a></li>
+            <li><a href="#financement">Financement</a></li>
+            <li><a href="#inspiration">Inspiration</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="badge">🚀 Guide Entrepreneur — 2026</div>
+        <h1>Lancez Votre<br><span class="gradient">Startup</span></h1>
+        <p>De l'idée au produit, du premier utilisateur à la levée de fonds. Un guide complet pour les entrepreneurs francophones qui veulent changer le monde.</p>
+        <a href="#etapes" class="btn btn-primary">Commencer l'Aventure</a>
+        <a href="#financement" class="btn btn-outline">Financement</a>
+    </div>
+</section>
+
+<section id="etapes">
+    <div class="container">
+        <div class="section-title">
+            <h2>Les Étapes Clés</h2>
+            <p>Le parcours de l'idée au scale-up, étape par étape.</p>
+        </div>
+        <div class="steps">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3>Trouver l'Idée & Valider le Problème</h3>
+                    <p>Identifiez un vrai problème rencontré par de vraies personnes. Menez des entretiens utilisateurs, analysez le marché et validez que la douleur est suffisamment forte pour justifier une solution.</p>
+                    <div class="step-tags">
+                        <span class="step-tag">Interviews</span>
+                        <span class="step-tag">Étude de marché</span>
+                        <span class="step-tag">Problem-Solution Fit</span>
+                    </div>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3>Construire le MVP</h3>
+                    <p>Développez la version la plus simple de votre produit qui permet de tester votre hypothèse principale. Pas de fonctionnalités superflues — uniquement le coeur de la proposition de valeur.</p>
+                    <div class="step-tags">
+                        <span class="step-tag">No-code / Low-code</span>
+                        <span class="step-tag">Landing page</span>
+                        <span class="step-tag">Prototype</span>
+                    </div>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3>Trouver le Product-Market Fit</h3>
+                    <p>Itérez sur votre produit jusqu'à ce que les utilisateurs ne puissent plus s'en passer. Mesurez la rétention, le NPS et le taux de recommandation organique.</p>
+                    <div class="step-tags">
+                        <span class="step-tag">Métriques</span>
+                        <span class="step-tag">Feedback loops</span>
+                        <span class="step-tag">Pivot ou persévérer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h3>Structurer & Lever des Fonds</h3>
+                    <p>Choisissez le bon statut juridique (SAS, SASU, etc.), constituez votre équipe fondatrice et préparez votre pitch deck pour convaincre les investisseurs.</p>
+                    <div class="step-tags">
+                        <span class="step-tag">Pitch Deck</span>
+                        <span class="step-tag">Business Plan</span>
+                        <span class="step-tag">Statuts juridiques</span>
+                    </div>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h3>Scaler & Croître</h3>
+                    <p>Automatisez vos processus, recrutez les bons talents, développez vos canaux d'acquisition et préparez les prochaines étapes de financement.</p>
+                    <div class="step-tags">
+                        <span class="step-tag">Growth Hacking</span>
+                        <span class="step-tag">Recrutement</span>
+                        <span class="step-tag">Internationalisation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="piliers" style="background: rgba(24,24,27,.6);">
+    <div class="container">
+        <div class="section-title">
+            <h2>Les Piliers d'une Startup</h2>
+            <p>Les domaines essentiels à maîtriser pour réussir.</p>
+        </div>
+        <div class="grid grid-3">
+            <div class="card">
+                <div class="card-icon red">💡</div>
+                <h3>Vision & Stratégie</h3>
+                <p>Définissez une vision claire qui inspire votre équipe et vos investisseurs. Articulez votre mission et vos objectifs à long terme.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon purple">🛠️</div>
+                <h3>Produit & Technologie</h3>
+                <p>Construisez un produit que les gens adorent. Choisissez le bon stack technique et itérez rapidement grâce aux retours utilisateurs.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon green">📈</div>
+                <h3>Croissance & Marketing</h3>
+                <p>Acquisition, activation, rétention, recommandation, revenus — maîtrisez le framework AARRR pour une croissance durable.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon red">👥</div>
+                <h3>Équipe & Culture</h3>
+                <p>Recrutez des talents complémentaires, cultivez une culture d'innovation et créez un environnement où chacun donne le meilleur.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon purple">💰</div>
+                <h3>Finance & Juridique</h3>
+                <p>Gérez votre trésorerie, comprenez vos métriques financières (MRR, CAC, LTV) et structurez vos accords juridiques.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon green">🤝</div>
+                <h3>Réseau & Écosystème</h3>
+                <p>Intégrez un incubateur, participez aux événements, trouvez des mentors. L'écosystème startup français est riche et accessible.</p>
+            </div>
+        </div>
+        <div class="stats-row">
+            <div class="stat-block">
+                <div class="stat-val">90%</div>
+                <div class="stat-label">des startups échouent</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-val">3 ans</div>
+                <div class="stat-label">pour atteindre la rentabilité</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-val">42%</div>
+                <div class="stat-label">échouent par manque de marché</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-val">2-3</div>
+                <div class="stat-label">cofondateurs idéalement</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="financement">
+    <div class="container">
+        <div class="section-title">
+            <h2>Les Étapes de Financement</h2>
+            <p>Du bootstrapping à la Série A et au-delà.</p>
+        </div>
+        <div class="funding-stages">
+            <div class="funding-card">
+                <div class="funding-amount">0 — 50K €</div>
+                <h3>Pré-amorçage</h3>
+                <p>Épargne personnelle, love money (famille et amis), aides BPI, concours de startups et incubateurs. Validez votre concept.</p>
+            </div>
+            <div class="funding-card">
+                <div class="funding-amount">50K — 500K €</div>
+                <h3>Amorçage (Seed)</h3>
+                <p>Business Angels, fonds d'amorçage, crowdfunding equity. Développez votre MVP et trouvez vos premiers utilisateurs payants.</p>
+            </div>
+            <div class="funding-card">
+                <div class="funding-amount">500K — 5M €</div>
+                <h3>Série A</h3>
+                <p>Fonds de Venture Capital. Prouvez votre product-market fit avec des métriques solides et préparez le passage à l'échelle.</p>
+            </div>
+            <div class="funding-card">
+                <div class="funding-amount">5M+ €</div>
+                <h3>Série B et au-delà</h3>
+                <p>Croissance internationale, acquisitions, consolidation du marché. Préparez l'entreprise pour l'hypercroissance ou l'introduction en bourse.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="inspiration" style="background: rgba(24,24,27,.6);">
+    <div class="container">
+        <div class="section-title">
+            <h2>Inspiration</h2>
+            <p>Des paroles d'entrepreneurs qui ont changé la donne.</p>
+        </div>
+        <div class="grid grid-2">
+            <div class="quote-card">
+                <p class="quote-text">« Votre travail va remplir une grande partie de votre vie, et la seule façon d'être vraiment satisfait est de faire ce que vous croyez être un excellent travail. »</p>
+                <p class="quote-author">— Steve Jobs, cofondateur d'Apple</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">« Le plus grand risque est de ne prendre aucun risque. Dans un monde qui change très vite, la seule stratégie garantie d'échouer est de ne pas prendre de risques. »</p>
+                <p class="quote-author">— Mark Zuckerberg, fondateur de Meta</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">« Ne cherchez pas les clients pour votre produit, cherchez les produits pour vos clients. »</p>
+                <p class="quote-author">— Seth Godin, entrepreneur et auteur</p>
+            </div>
+            <div class="quote-card">
+                <p class="quote-text">« L'entrepreneur voit des opportunités là où les autres ne voient que des problèmes. »</p>
+                <p class="quote-author">— Michael Gerber, auteur de The E-Myth</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="cta">
+            <h2>Prêt à Vous Lancer ?</h2>
+            <p>L'écosystème startup français n'a jamais été aussi dynamique. C'est le moment de transformer votre idée en entreprise.</p>
+            <a href="#etapes" class="btn btn-primary">Revoir les Étapes</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 StartUp — Guide Entrepreneur en Français. Hébergé sur GitHub Pages.</p>
+</footer>
+
+</body>
+</html>
